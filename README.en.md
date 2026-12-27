@@ -1,3 +1,12 @@
+> [!NOTE]
+> **Unofficial Modified Fork (Apache-2.0 Notice)**
+> This repository is forked from [tophtab/lsp-store](https://github.com/tophtab/lsp-store) under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)).
+>
+> **Changes in this fork** (see [MODIFICATIONS.md](MODIFICATIONS.md) for details):
+> - Fixes silent root install targeting all user spaces by default; now **defaults to the current user space only** (`--user <currentUserId>`).
+> - Detects all Android user profiles via `pm list users` and adds a multi-select **"Install target users"** option under **Settings → Downloads & Install**.
+> - Submitted upstream as [Issue #199](https://github.com/tophtab/lsp-store/issues/199) and [PR #200](https://github.com/tophtab/lsp-store/pull/200).
+> - Signed with an independent key; download from [this fork's Releases](https://github.com/unibluee/lsp-store/releases) (uninstall the official build first due to different signing keys).
 <div align="center">
   <br/>
   <img src="assets/icon.png" width="140" alt="LSP Store app icon" />

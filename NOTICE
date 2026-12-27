@@ -1,0 +1,21 @@
+LSP Store (Unofficial Fork by unibluee)
+
+This project is a modified fork of LSP Store:
+  Original repository: https://github.com/tophtab/lsp-store
+  Original author: tophtab
+  License: Apache License, Version 2.0 (see LICENSE)
+
+This fork is maintained independently by unibluee and is not affiliated with
+or endorsed by the original author. All modifications are likewise distributed
+under the Apache License, Version 2.0.
+
+Summary of modifications by unibluee (2026):
+- Detected Android user profiles via `su -c "pm list users"` (`ApkInstaller.kt`).
+- Changed silent root installation default from all user spaces (omitting `--user`)
+  to the calling/current user space only (`--user <currentUserId>`).
+- Added a device-local multi-select "Install target users" setting under
+  Settings -> Downloads & Install (when Silent install is enabled) so users can
+  freely choose any combination of user spaces to install APKs into.
+- Added translations across all 14 supported locales and corresponding unit tests.
+
+See MODIFICATIONS.md for the complete list of modified files.

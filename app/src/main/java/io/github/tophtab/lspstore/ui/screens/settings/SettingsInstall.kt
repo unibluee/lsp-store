@@ -1,3 +1,6 @@
+// Modified by unibluee (2026) in fork unibluee/lsp-store under Apache License 2.0:
+// Default silent root install to the current user and support detecting/selecting target user spaces.
+
 package io.github.tophtab.lspstore.ui.screens.settings
 
 import androidx.compose.runtime.Composable
