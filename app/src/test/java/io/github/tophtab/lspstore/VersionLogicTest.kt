@@ -258,4 +258,14 @@ class VersionLogicTest {
         assertNull(uiModule(updatedAt = Instant.parse("2026-10-24T02:18:44Z"), latest = null).lastPublishedAt)
         assertNull(uiModule(updatedAt = null, latest = null).lastPublishedAt)
     }
+
+    @Test
+    fun selfUpdatesAreBlockedInFork() {
+        val selfPkg = BuildConfig.APPLICATION_ID
+        val upstream = uiModule(selfPkg, latest = "99999-9.9.9", latestTime = "2027-01-01T00:00:00Z")
+        val installedSelf = uiInstalled(selfPkg, code = 11502, name = "1.15.1-fork.2")
+        assertFalse(UpdateChecker.isUpdateAvailable(upstream.latestRelease!!, installedSelf, upstream.latestReleaseTime))
+        assertTrue(UpdateChecker.findUpdates(listOf(installedSelf), listOf(upstream)).isEmpty())
+        assertFalse(ModuleDetailUiState(detail = uiDetail(upstream, releases = emptyList()), installed = installedSelf).updateAvailable)
+    }
 }

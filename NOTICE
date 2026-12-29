@@ -16,6 +16,9 @@ Summary of modifications by unibluee (2026):
 - Added a device-local multi-select "Install target users" setting under
   Settings -> Downloads & Install (when Silent install is enabled) so users can
   freely choose any combination of user spaces to install APKs into.
+- Blocked self-update detection (`UpdateChecker.kt`) and self-installation
+  (`InstallExecution.kt`) for `io.github.tophtab.lspstore` so upstream updates
+  cannot silently overwrite this fork.
 - Added translations across all 14 supported locales and corresponding unit tests.
 
 See MODIFICATIONS.md for the complete list of modified files.

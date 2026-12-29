@@ -1,5 +1,9 @@
+// Modified by unibluee (2026) in fork unibluee/lsp-store under Apache License 2.0:
+// Block upstream self-update detection and self-installation so this fork is not overwritten.
+
 package io.github.tophtab.lspstore.domain.usecase
 
+import io.github.tophtab.lspstore.BuildConfig
 import io.github.tophtab.lspstore.domain.model.ConfirmedInstallRecord
 import io.github.tophtab.lspstore.domain.model.InstalledCatalog
 import io.github.tophtab.lspstore.domain.model.InstalledCopies
@@ -15,6 +19,8 @@ import io.github.tophtab.lspstore.domain.model.tracksPreReleases
 import io.github.tophtab.lspstore.domain.variant.ModuleVariantState
 
 object UpdateChecker {
+
+    private const val SELF_PACKAGE_NAME = BuildConfig.APPLICATION_ID
 
     // Remembered variants affect asset selection, never update visibility.
     fun findUpdates(
@@ -41,6 +47,10 @@ object UpdateChecker {
     ): List<UpdateInfo> = catalog.modules.asSequence()
             .mapNotNull { installedModule ->
                 val module = catalog.repoByInstalled[installedModule.packageName] ?: return@mapNotNull null
+                // Fork safeguard: never surface upstream updates for LSP Store itself.
+                if (installedModule.packageName == SELF_PACKAGE_NAME || module.packageName == SELF_PACKAGE_NAME) {
+                    return@mapNotNull null
+                }
                 // Skipped/ignored lists may be keyed by either the installed package
                 // or the linked repository package. Honour both.
                 if (installedModule.packageName in ignored || module.packageName in ignored) {
@@ -85,6 +95,7 @@ object UpdateChecker {
         publishedRaw: String?,
         confirmed: ConfirmedInstallRecord? = null,
     ): Boolean {
+        if (installed.packageName == SELF_PACKAGE_NAME) return false
         if (confirmed?.matches(installed) == true) {
             val source = confirmed.target
             val published = parseInstantOrNull(publishedRaw)

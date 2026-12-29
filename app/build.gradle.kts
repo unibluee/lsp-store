@@ -1,3 +1,4 @@
+// Modified by unibluee (2026) in fork unibluee/lsp-store under Apache License 2.0: bump fork versionCode/versionName.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -37,8 +38,8 @@ android {
         // 1.1.0 is 10100 and 12.0.0 is 120000. Android compares the integer, so a
         // wider major just means more digits; there is nothing to zero-pad.
         // minor and patch must stay below 100 for this to remain monotonic.
-        versionCode = 11501
-        versionName = "1.15.1"
+        versionCode = 11502
+        versionName = "1.15.1-fork.2"
         buildConfigField("String", "BUILD_SHA", "\"$buildSha\"")
     }
 

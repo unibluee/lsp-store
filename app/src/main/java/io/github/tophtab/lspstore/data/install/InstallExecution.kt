@@ -1,8 +1,9 @@
 // Modified by unibluee (2026) in fork unibluee/lsp-store under Apache License 2.0:
-// Default silent root install to the current user and support detecting/selecting target user spaces.
+// Default silent root install to current user, allow selecting target user spaces, and block self-installation.
 
 package io.github.tophtab.lspstore.data.install
 
+import io.github.tophtab.lspstore.BuildConfig
 import io.github.tophtab.lspstore.data.probe.AxmlParser
 import io.github.tophtab.lspstore.data.repository.InstallHistoryRepository
 import io.github.tophtab.lspstore.data.repository.LibraryRepository
@@ -42,6 +43,15 @@ class InstallExecution(
     ): InstallOutcome {
         val identity = readInstallIdentity(file)
         val actual = identity?.packageName ?: installedPackage ?: repo
+        // Fork safeguard: hard-block installing/updating LSP Store itself from upstream releases.
+        if (
+            actual == BuildConfig.APPLICATION_ID ||
+            repo == BuildConfig.APPLICATION_ID ||
+            installedPackage == BuildConfig.APPLICATION_ID
+        ) {
+            registry.release(taskId)
+            return InstallOutcome.Failure("Self-update is disabled in this fork")
+        }
         if (!registry.associate(taskId, actual)) {
             registry.release(taskId)
             return InstallOutcome.Failure("An installation for $actual is already in progress")

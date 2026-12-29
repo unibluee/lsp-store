@@ -3,10 +3,10 @@
 > 本倉庫 Fork 自原作者 [tophtab/lsp-store](https://github.com/tophtab/lsp-store)（採用 [Apache License 2.0](LICENSE) 授權，詳見 [NOTICE](NOTICE)）。
 >
 > **本 Fork 主要修改內容**（詳見 [MODIFICATIONS.md](MODIFICATIONS.md)）：
-> - 修正開啟 Root 靜默安裝時預設會將更新 APK 安裝到所有使用者空間的問題，改為**預設僅安裝到目前使用者空間**（`--user <currentUserId>`）。
-> - 自動透過 `pm list users` 偵測裝置上所有的 Android 使用者空間，並在「設定 → 下載與安裝」開放**自由多選目標使用者空間**。
-> - 已向上游提交 [Issue #199](https://github.com/tophtab/lsp-store/issues/199) 與 [PR #200](https://github.com/tophtab/lsp-store/pull/200)。
-> - Fork 版 APK 使用獨立金鑰簽名，可於 [本倉庫 Releases](https://github.com/unibluee/lsp-store/releases) 下載（安裝前請先移除官方簽名版本）。
+> - **阻斷 LSP Store 自身更新偵測與安裝**：屏蔽對 `io.github.tophtab.lspstore` 本身的更新檢查與安裝，防止靜默更新或誤觸導致本 Fork 被官方後續推送覆蓋。
+> - **預設僅安裝到目前使用者空間並開放多選**：自動透過 `pm list users` 偵測裝置上所有的 Android 使用者空間，預設僅安裝到目前使用者空間（`--user <currentUserId>`），並在「設定 → 下載與安裝」開放自由多選目標使用者空間。
+> - 多使用者空間改進已向上游提交 [Issue #199](https://github.com/tophtab/lsp-store/issues/199) 與 [PR #200](https://github.com/tophtab/lsp-store/pull/200)。
+> - Fork 版 APK 使用獨立金鑰簽名，可於 [本倉庫 Releases](https://github.com/unibluee/lsp-store/releases) 下載（初次從官方版切換請先移除官方簽名版本；Fork 後續版本可直接覆蓋升級）。
 <div align="center">
   <br/>
   <img src="assets/icon.png" width="140" alt="LSP Store 图标" />

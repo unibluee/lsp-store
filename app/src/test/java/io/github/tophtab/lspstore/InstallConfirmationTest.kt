@@ -259,6 +259,19 @@ class InstallConfirmationTest {
         assertEquals(InstallOutcome.Failure("Installer refused"), o3)
         assertEquals(listOf(asset), h3.driver.invalidated)
 
+        // Fork safeguard: installing LSP Store itself is blocked before touching the installer driver.
+        val selfPkg = BuildConfig.APPLICATION_ID
+        val selfApk = apkWithManifest(RangeProbeTest.ManifestFixture(selfPkg, minSdk = 29, meta = emptyMap(), provider = true))
+        val selfDriver = FakeApkDriver(InstallOutcome.Completed)
+        val selfHarness = InstallPipelineHarness(driver = selfDriver, rootInstall = true)
+        val selfTask = requireNotNull(selfHarness.registry.claim(selfPkg, selfPkg))
+        val selfOutcome = selfHarness.execution.install(
+            selfPkg, "LSP Store", asset, selfApk, selfPkg, null, selfTask, 99999, "9.9.9",
+        )
+        assertTrue(selfOutcome is InstallOutcome.Failure)
+        assertTrue(selfDriver.files.isEmpty())
+        assertTrue(selfHarness.markedPending.isEmpty())
+
         // Delegated renamed install records archive version and defers linking until confirmation.
         val renamed = apkWithManifest(RangeProbeTest.ManifestFixture("com.other.app", versionCode = 7, meta = emptyMap()))
         val (_, h4) = runPipeline(FakeApkDriver(InstallOutcome.DelegatedToSystem), renamed)
